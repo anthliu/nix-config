@@ -20,6 +20,7 @@
     google-chrome
     lmstudio
     shotcut
+    stremio-linux-shell
     vesktop
     vlc
   ];

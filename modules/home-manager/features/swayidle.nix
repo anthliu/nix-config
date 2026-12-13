@@ -6,12 +6,9 @@ let
   extraBeforeSleep = config.custom.idle.extraBeforeSleepCommand;
   beforeSleep =
     if extraBeforeSleep == null then
-      displayOn
+      null
     else
-      toString (pkgs.writeShellScript "swayidle-before-sleep" ''
-        ${displayOn}
-        ${extraBeforeSleep}
-      '');
+      toString (pkgs.writeShellScript "swayidle-before-sleep" extraBeforeSleep);
 in
 {
   options.custom.idle = {
@@ -28,7 +25,7 @@ in
     extraBeforeSleepCommand = lib.mkOption {
       type = lib.types.nullOr lib.types.lines;
       default = null;
-      description = "Optional command run after displays are enabled and before suspend";
+      description = "Optional command run before suspend without changing display power";
     };
   };
 
@@ -119,16 +116,14 @@ in
       # to the journal, so an idle failure (display blanks and never comes back)
       # can be diagnosed from logs instead of reproduced by hand.
       extraArgs = [ "-w" "-d" ];
-      # WORKAROUND(nvidia-resume race): nvidia-resume.service takes ~2s after wake
-      # to restore the GPU. Logind unfreezes niri before it finishes, causing
-      # "Page flip commit failed (Permission denied)" which can corrupt niri's
-      # idle notification state. Powering on monitors before sleep ensures the DRM
-      # pipeline is active when nvidia-suspend serializes state.
-      # See: https://github.com/niri-wm/niri/issues/2139
-      # TODO: Remove when niri handles DRM resume errors gracefully (retry page flips).
+      # Keep sleeping displays off when suspend begins: powering them on here
+      # makes monitors with automatic input switching select the PC just as it
+      # goes to sleep. NVIDIA resume ordering is handled by the system sleep
+      # hook in modules/nixos/hardware/nvidia.nix.
       events = {
-        before-sleep = beforeSleep;
         after-resume = displayOn;
+      } // lib.optionalAttrs (beforeSleep != null) {
+        before-sleep = beforeSleep;
       };
       timeouts = [
         {
@@ -148,8 +143,8 @@ in
         Description = "Caffeinate display-only idle manager";
       };
       Service = {
-        # WORKAROUND(nvidia-resume race): Same as above.
-        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${displayOff}' resume '${displayOn}' before-sleep '${beforeSleep}' after-resume '${displayOn}'";
+        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${displayOff}' resume '${displayOn}' after-resume '${displayOn}'"
+          + lib.optionalString (beforeSleep != null) " before-sleep '${beforeSleep}'";
       };
     };
   };
