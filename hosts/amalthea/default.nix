@@ -27,19 +27,22 @@
     brews = [ ];
 
     casks = [
+      "alacritty"
+      "discord"
       "firefox"
-      "wezterm"
+      "google-chrome"
       "mac-mouse-fix@2"
+      "stremio"
       # Uncomment or add GUI apps as needed:
-      # "google-chrome"
-      # "kitty"
+      # "antigravity-cli"
       # "betterdisplay"
       # "nikitabobko/tap/aerospace"
-      # "unnaturalscrollwheels"
-      # "discord"
+      # "raycast"
+      # "iina"
       # "slack"
       # "zoom"
-      # "antigravity"
+      # "google-drive"
+      # "prusaslicer"
     ];
   };
 
