@@ -9,6 +9,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     stylix = {
@@ -37,13 +42,20 @@
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    { nixpkgs, nix-darwin, ... }@inputs:
     let
       system = "x86_64-linux";
+      darwinSystem = "aarch64-darwin";
       mkHost =
         module:
         nixpkgs.lib.nixosSystem {
           inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [ module ];
+        };
+      mkDarwinHost =
+        module:
+        nix-darwin.lib.darwinSystem {
           specialArgs = { inherit inputs; };
           modules = [ module ];
         };
@@ -56,6 +68,13 @@
         callisto = mkHost ./hosts/callisto/default.nix;
       };
 
-      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+      darwinConfigurations = {
+        amalthea = mkDarwinHost ./hosts/amalthea/default.nix;
+      };
+
+      formatter = {
+        ${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+        ${darwinSystem} = nixpkgs.legacyPackages.${darwinSystem}.nixfmt-tree;
+      };
     };
 }

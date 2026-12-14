@@ -1,6 +1,6 @@
 # NixOS Flake Configuration
 
-A modular NixOS configuration for four machines:
+A modular NixOS & nix-darwin configuration for five machines:
 
 * **Flakes** for reproducibility.
 * **Home Manager** for user environment management.
@@ -13,6 +13,9 @@ A modular NixOS configuration for four machines:
 ├── flake.nix             # Entry point: defines inputs & machine outputs
 ├── flake.lock            # Pinned versions (source of truth)
 ├── modules/              # Reusable, host-independent logic
+│   ├── darwin/
+│   │   ├── base.nix      # Shared macOS (nix-darwin) system defaults & packages
+│   │   └── users/        # Shared nix-darwin/Home Manager user integration
 │   ├── nixos/
 │   │   ├── desktop/      # Compositors, ReGreet login, shared Wayland services
 │   │   ├── hardware/     # Drivers and independently selectable hardware features
@@ -34,8 +37,11 @@ A modular NixOS configuration for four machines:
     │   ├── default.nix   # System entry point
     │   ├── home.nix      # User entry point
     │   └── hardware-configuration.nix # Btrfs root and EFI mounts
-    └── thebe/            # Hostname: thebe (WSL guest, runs inside mimas)
-        ├── default.nix   # System entry point (WSL-specific)
+    ├── thebe/            # Hostname: thebe (WSL guest, runs inside mimas)
+    │   ├── default.nix   # System entry point (WSL-specific)
+    │   └── home.nix      # User entry point
+    └── amalthea/         # Hostname: amalthea (Apple Silicon Mac, nix-darwin)
+        ├── default.nix   # System + Homebrew entry point
         └── home.nix      # User entry point
 ```
 
@@ -56,7 +62,14 @@ nixos-rebuild build --flake .#thebe --no-link
 **Apply Changes (System & Home):**
 
 ```bash
+# NixOS
 sudo nixos-rebuild switch --flake .#ganymede
+
+# macOS (nix-darwin) — first bootstrap
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#amalthea
+
+# macOS (nix-darwin) — subsequent rebuilds
+sudo darwin-rebuild switch --flake .#amalthea
 ```
 
 Home Manager is integrated into each NixOS generation rather than exposed as
