@@ -27,11 +27,12 @@
     brews = [ ];
 
     casks = [
-      "alacritty"
+      # Alacritty is installed via Nix in home.nix (Homebrew disabled its cask).
       "discord"
       "firefox"
       "google-chrome"
       "mac-mouse-fix@2"
+      "steam"
       "stremio"
       # Uncomment or add GUI apps as needed:
       # "antigravity-cli"

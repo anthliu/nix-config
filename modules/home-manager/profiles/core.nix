@@ -8,7 +8,7 @@
   programs.bash.enable = true;
 
   home.username = "anthliu";
-  home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/anthliu" else "/home/anthliu";
+  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/anthliu" else "/home/anthliu";
 
   programs.git = {
     enable = true;

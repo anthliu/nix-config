@@ -23,7 +23,7 @@ in
       poppler-utils
     ])
     # On macOS, rely on Xcode CLT / Apple clang instead of pulling in GNU gcc.
-    ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.gcc ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.gcc ]
     ++ lib.optionals ((inputs.antigravity-nix.packages.${system} or { }) ? google-antigravity-cli) [
       inputs.antigravity-nix.packages.${system}.google-antigravity-cli
     ];

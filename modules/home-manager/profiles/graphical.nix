@@ -1,10 +1,9 @@
 { pkgs, ... }:
 
 {
-  programs.alacritty = {
-    enable = true;
-    settings.window.decorations = "none";
-  };
+  imports = [
+    ../features/alacritty.nix
+  ];
 
   programs.foot = {
     enable = true;
