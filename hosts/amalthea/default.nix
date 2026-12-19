@@ -31,6 +31,8 @@
 
     casks = [
       # Alacritty is installed via Nix in home.nix (Homebrew disabled its cask).
+      # Antigravity CLI (`agy`) is installed via `antigravity-nix` in dev.nix.
+      "antigravity"
       "discord"
       "firefox"
       "google-chrome"
@@ -38,7 +40,7 @@
       "steam"
       "stremio"
       # Uncomment or add GUI apps as needed:
-      # "antigravity-cli"
+      # "antigravity-ide"
       # "betterdisplay"
       # "nikitabobko/tap/aerospace"
       # "raycast"

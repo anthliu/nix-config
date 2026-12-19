@@ -5,6 +5,7 @@
     ../../modules/home-manager/profiles/core.nix
     ../../modules/home-manager/profiles/dev.nix
     ../../modules/home-manager/profiles/graphical.nix
+    ../../modules/home-manager/features/latex.nix
     ../../modules/home-manager/features/local-ai.nix
     ../../modules/home-manager/features/niri.nix
     ../../modules/home-manager/features/noctalia.nix

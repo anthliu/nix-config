@@ -1,8 +1,11 @@
-{ pkgs, lib, ... }: 
+{ pkgs, lib, ... }:
 
 {
   # --- Core Nix Settings ---
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.auto-optimise-store = true;
 
   nix.gc = {
@@ -10,7 +13,7 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
-  
+
   nixpkgs.config.allowUnfree = true;
 
   # --- Locale & Time ---
@@ -29,7 +32,6 @@
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
   ];
-
 
   # --- Essential Packages ---
   # Every machine you own should have these

@@ -1,8 +1,10 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    llama-cpp
-    nvtopPackages.full
+  home.packages = [
+    pkgs.llama-cpp
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.nvtop
   ];
 }

@@ -1,4 +1,10 @@
-{ lib, stdenv, pciutils, cudaPackages, addDriverRunpath }:
+{
+  lib,
+  stdenv,
+  pciutils,
+  cudaPackages,
+  addDriverRunpath,
+}:
 
 stdenv.mkDerivation {
   pname = "gputemps";

@@ -3,6 +3,7 @@
 {
   imports = [
     ../features/alacritty.nix
+    ../features/media.nix
   ];
 
   programs.foot = {
@@ -14,8 +15,6 @@
   };
 
   home.packages = with pkgs; [
-    fastfetch
-    ffmpeg
     google-chrome
     lmstudio
     shotcut
@@ -23,14 +22,6 @@
     vesktop
     vlc
   ];
-
-  programs.mpv = {
-    enable = true;
-    config = {
-      autofit-larger = "100%x100%";
-      loop-file = "inf";
-    };
-  };
 
   programs.firefox = {
     enable = true;

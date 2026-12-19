@@ -8,7 +8,8 @@
   programs.bash.enable = true;
 
   home.username = "anthliu";
-  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/anthliu" else "/home/anthliu";
+  home.homeDirectory =
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/anthliu" else "/home/anthliu";
 
   programs.git = {
     enable = true;
@@ -47,16 +48,33 @@
 
   };
 
+  programs.fzf = {
+    enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+  };
+
+  programs.eza = {
+    enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+    git = true;
+    icons = "auto";
+  };
+
+  programs.bat.enable = true;
+
+  programs.tealdeer = {
+    enable = true;
+    settings.updates.auto_update = true;
+  };
+
   home.packages = with pkgs; [
     htop
     tree
     ripgrep
     jq
-    fzf
-    bat
-    eza
     fd
-    tealdeer
     ncdu
     dust
 

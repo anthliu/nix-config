@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   nvidia = config.hardware.nvidia;
@@ -44,7 +49,9 @@ in
         "systemd-hybrid-sleep"
         "systemd-suspend-then-hibernate"
       ]
-      (_: { path = [ pkgs.kbd ]; })
+      (_: {
+        path = [ pkgs.kbd ];
+      })
   );
 
   environment.sessionVariables = {

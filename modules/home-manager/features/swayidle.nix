@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   displayOff = config.custom.idle.displayOffCommand;
@@ -115,14 +120,18 @@ in
       # ordering depends on. "-d" adds debug logging of every timeout and resume
       # to the journal, so an idle failure (display blanks and never comes back)
       # can be diagnosed from logs instead of reproduced by hand.
-      extraArgs = [ "-w" "-d" ];
+      extraArgs = [
+        "-w"
+        "-d"
+      ];
       # Keep sleeping displays off when suspend begins: powering them on here
       # makes monitors with automatic input switching select the PC just as it
       # goes to sleep. NVIDIA resume ordering is handled by the system sleep
       # hook in modules/nixos/hardware/nvidia.nix.
       events = {
         after-resume = displayOn;
-      } // lib.optionalAttrs (beforeSleep != null) {
+      }
+      // lib.optionalAttrs (beforeSleep != null) {
         before-sleep = beforeSleep;
       };
       timeouts = [
@@ -143,7 +152,8 @@ in
         Description = "Caffeinate display-only idle manager";
       };
       Service = {
-        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${displayOff}' resume '${displayOn}' after-resume '${displayOn}'"
+        ExecStart =
+          "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${displayOff}' resume '${displayOn}' after-resume '${displayOn}'"
           + lib.optionalString (beforeSleep != null) " before-sleep '${beforeSleep}'";
       };
     };

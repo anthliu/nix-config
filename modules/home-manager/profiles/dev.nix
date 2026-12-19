@@ -19,7 +19,6 @@ in
       inputs.codex-cli-nix.packages.${system}.default
       pi-coding-agent
 
-      texliveFull
       poppler-utils
     ])
     # On macOS, rely on Xcode CLT / Apple clang instead of pulling in GNU gcc.
