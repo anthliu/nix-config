@@ -15,13 +15,16 @@
 
   # --- Declarative Homebrew (GUI Casks Only) ---
   # Keep CLI tools in Nix/Home Manager; use Homebrew strictly for native macOS
-  # .app bundles. `cleanup = "zap"` removes any cask/formula not declared here.
+  # .app bundles. Keep updates explicit (run `brew update && brew upgrade`
+  # manually) so `darwin-rebuild switch` stays fast, offline-safe, and aligned
+  # with the NixOS hosts. `cleanup = "uninstall"` removes undeclared casks
+  # without wiping their ~/Library app data.
   homebrew = {
     enable = true;
     onActivation = {
-      autoUpdate = true;
-      upgrade = true;
-      cleanup = "zap";
+      autoUpdate = false;
+      upgrade = false;
+      cleanup = "uninstall";
     };
 
     brews = [ ];

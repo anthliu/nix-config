@@ -57,6 +57,8 @@ A modular NixOS & nix-darwin configuration for five machines:
 nixos-rebuild build --flake .#ganymede --no-link
 # Example for WSL:
 nixos-rebuild build --flake .#thebe --no-link
+# Example for macOS (nix-darwin):
+nix build .#darwinConfigurations.amalthea.system --no-link
 ```
 
 **Apply Changes (System & Home):**
@@ -72,9 +74,9 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#amalthea
 sudo darwin-rebuild switch --flake .#amalthea
 ```
 
-Home Manager is integrated into each NixOS generation rather than exposed as
-a second standalone configuration. This ensures the system and home use the
-same nixpkgs instance, overlays, and activation lifecycle.
+Home Manager is integrated into each NixOS and nix-darwin generation rather
+than exposed as a second standalone configuration. This ensures the system and
+home use the same nixpkgs instance, overlays, and activation lifecycle.
 
 **Clean Garbage (Free disk space):**
 
@@ -112,8 +114,13 @@ applied in `packages/niri-patched.nix`; there are no separate compositor inputs.
 
 2. **Apply the Update**:
 ```bash
+# NixOS
 sudo nixos-rebuild switch --flake .#ganymede
 
+# macOS (nix-darwin)
+sudo darwin-rebuild switch --flake .#amalthea
+# Also update Homebrew GUI casks explicitly when desired:
+brew update && brew upgrade
 ```
 
 
@@ -133,8 +140,11 @@ If an update breaks your WiFi, Graphics, or Config:
 **Option A: Rollback via CLI** (If you can still use the terminal)
 
 ```bash
+# NixOS
 sudo nixos-rebuild switch --rollback
 
+# macOS (nix-darwin)
+sudo darwin-rebuild switch --rollback
 ```
 
 **Option B: Rollback via Boot Menu** (If the system won't boot)
@@ -154,7 +164,7 @@ sudo nixos-rebuild switch --rollback
 * **User package bundle:** Add it to a profile under `modules/home-manager/profiles/`.
 * **System driver/service:** Add it under `modules/nixos/hardware/` or `modules/nixos/services/`.
 * **Shared desktop infrastructure:** Add it under `modules/nixos/desktop/`.
-* **Unfree support:** It is enabled centrally in `modules/nixos/base.nix`.
+* **Unfree support:** It is enabled centrally in `modules/nixos/base.nix` and `modules/darwin/base.nix`.
 
 ### 2. How to Add a New Machine
 

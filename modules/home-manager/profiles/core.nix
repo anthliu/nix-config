@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -12,6 +12,7 @@
 
   programs.git = {
     enable = true;
+    ignores = [ ".DS_Store" ];
 
     settings = {
       init.defaultBranch = "main";
@@ -35,6 +36,12 @@
         User = "git";
         IdentityFile = "~/.ssh/id_ed25519";
         IdentitiesOnly = true;
+      };
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      "*" = {
+        AddKeysToAgent = "yes";
+        UseKeychain = "yes";
       };
     };
 

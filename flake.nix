@@ -1,5 +1,5 @@
 {
-  description = "anthliu NixOS Flake Configuration";
+  description = "anthliu NixOS & nix-darwin Flake Configuration";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -42,7 +42,12 @@
   };
 
   outputs =
-    { nixpkgs, nix-darwin, ... }@inputs:
+    {
+      self,
+      nixpkgs,
+      nix-darwin,
+      ...
+    }@inputs:
     let
       system = "x86_64-linux";
       darwinSystem = "aarch64-darwin";
@@ -71,6 +76,8 @@
       darwinConfigurations = {
         amalthea = mkDarwinHost ./hosts/amalthea/default.nix;
       };
+
+      checks.${darwinSystem}.amalthea = self.darwinConfigurations.amalthea.system;
 
       formatter = {
         ${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;

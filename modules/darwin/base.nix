@@ -7,13 +7,22 @@
   nix.enable = false;
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
 
-  # Ensure zsh loads Nix/nix-darwin environment hooks in /etc/zshrc
-  programs.zsh.enable = true;
+  # Ensure zsh loads Nix/nix-darwin environment hooks in /etc/zshenv while
+  # leaving interactive completion initialization to Home Manager (avoids
+  # running compinit twice on every shell start).
+  programs.zsh = {
+    enable = true;
+    enableCompletion = false;
+    enableBashCompletion = false;
+  };
 
-  # Allow Touch ID for sudo in Terminal
-  security.pam.services.sudo_local.touchIdAuth = true;
+  # Allow Touch ID for sudo in Terminal and inside tmux sessions
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
+  };
 
   # --- Essential System Packages ---
   # Mirrors modules/nixos/base.nix for consistent CLI baselines
@@ -41,12 +50,12 @@
   # --- Minimal macOS Defaults ---
   system.defaults = {
     finder = {
-      AppleShowAllExtensions = true;
       FXPreferredViewStyle = "clmv"; # Column view
       ShowPathbar = true;
     };
 
     NSGlobalDomain = {
+      ApplePressAndHoldEnabled = false; # Let held keys repeat in Vim/editors
       AppleShowAllExtensions = true;
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
@@ -60,6 +69,11 @@
     dock = {
       autohide = true;
       show-recents = false;
+    };
+
+    CustomUserPreferences."com.apple.desktopservices" = {
+      DSDontWriteNetworkStores = true;
+      DSDontWriteUSBStores = true;
     };
   };
 }
