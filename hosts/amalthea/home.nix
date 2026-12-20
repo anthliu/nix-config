@@ -9,12 +9,5 @@
     ../../modules/home-manager/features/media.nix
   ];
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-  };
-
   home.stateVersion = "26.11";
 }

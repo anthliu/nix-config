@@ -7,6 +7,13 @@
 
   programs.bash.enable = true;
 
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+  };
+
   home.username = "anthliu";
   home.homeDirectory =
     if pkgs.stdenv.hostPlatform.isDarwin then "/Users/anthliu" else "/home/anthliu";

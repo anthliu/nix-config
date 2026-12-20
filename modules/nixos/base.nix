@@ -33,6 +33,16 @@
     noto-fonts-color-emoji
   ];
 
+  # --- Shell ---
+  # Keep system completion paths (/share/zsh & nix-zsh-completions) linked,
+  # while leaving compinit to Home Manager so it only runs once per shell.
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    enableGlobalCompInit = false;
+    enableBashCompletion = false;
+  };
+
   # --- Essential Packages ---
   # Every machine you own should have these
   environment.systemPackages = with pkgs; [
