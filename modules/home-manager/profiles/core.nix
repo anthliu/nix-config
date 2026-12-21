@@ -14,6 +14,56 @@
     syntaxHighlighting.enable = true;
   };
 
+  programs.starship = {
+    enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+    settings = {
+      add_newline = false;
+      format = "$username$hostname$directory$git_branch$git_status$nix_shell$character";
+
+      username = {
+        format = "[$user@]($style)";
+        style_user = "cyan";
+        style_root = "bold red";
+        show_always = false;
+      };
+
+      hostname = {
+        ssh_only = false;
+        format = "[$hostname]($style) ";
+        style = "cyan";
+      };
+
+      directory = {
+        style = "bold blue";
+        truncation_length = 3;
+        truncation_symbol = "…/";
+        truncate_to_repo = false;
+      };
+
+      git_branch = {
+        format = "[$branch]($style) ";
+        style = "purple";
+      };
+
+      git_status = {
+        format = "([$all_status$ahead_behind]($style) )";
+        style = "yellow";
+      };
+
+      nix_shell = {
+        format = "[nix]($style) ";
+        style = "bright-black";
+      };
+
+      character = {
+        success_symbol = "[❯](bold green)";
+        error_symbol = "[❯](bold red)";
+      };
+    };
+  };
+
   home.username = "anthliu";
   home.homeDirectory =
     if pkgs.stdenv.hostPlatform.isDarwin then "/Users/anthliu" else "/home/anthliu";

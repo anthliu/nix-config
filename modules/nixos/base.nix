@@ -41,6 +41,8 @@
     enableCompletion = true;
     enableGlobalCompInit = false;
     enableBashCompletion = false;
+    # Starship manages the prompt via Home Manager; skip NixOS's default suse prompt.
+    promptInit = "";
   };
 
   # --- Essential Packages ---
